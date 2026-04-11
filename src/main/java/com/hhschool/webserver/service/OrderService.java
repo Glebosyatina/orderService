@@ -3,6 +3,7 @@ package com.hhschool.webserver.service;
 import com.hhschool.webserver.model.Order;
 import com.hhschool.webserver.model.OrderRequestDto;
 import com.hhschool.webserver.model.OrderResponseDto;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;

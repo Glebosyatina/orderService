@@ -4,7 +4,7 @@ import com.hhschool.webserver.model.Order;
 import com.hhschool.webserver.model.OrderRequestDto;
 import com.hhschool.webserver.model.OrderResponseDto;
 import com.hhschool.webserver.service.OrderService;
-import com.hhschool.webserver.service.OrderServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,7 +16,12 @@ import java.util.UUID;
 public class OrderController {
 
   //инжектим сервисный слой, тут руками, но можно через @Autowired через конструктор или прямо над полем, но над полем как понял лучше не делать
-  private OrderService orderService = new OrderServiceImpl();
+  private final OrderService orderService;
+
+  @Autowired
+  public OrderController(OrderService orderService){
+    this.orderService = orderService;
+  }
 
   //все заказы
   @GetMapping("/orders")
@@ -62,6 +67,9 @@ public class OrderController {
   @DeleteMapping("/orders/{id}")
   public ResponseEntity deleteOrder(@PathVariable(name = "id") UUID uuid){
     Order deleted = orderService.deleteOrder(uuid);
+    if (deleted == null){
+      return ResponseEntity.notFound().build();
+    }
     return ResponseEntity.ok(orderService.fromOrderToResponse(deleted));
   }
 

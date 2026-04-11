@@ -9,7 +9,9 @@ import java.util.UUID;
 import com.hhschool.webserver.model.Order;
 import com.hhschool.webserver.model.OrderRequestDto;
 import com.hhschool.webserver.model.OrderResponseDto;
+import org.springframework.stereotype.Service;
 
+@Service
 public class OrderServiceImpl implements OrderService{
 
   //храним заказы in-memory
